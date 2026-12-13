@@ -15,12 +15,14 @@ The [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) and [Claud
 
 ## Try it on a bug
 
-> Use Patch Receipt to fix `--limit 0`. The command should reject it with a clear error and still use the existing default when the flag is omitted.
+In a local copy of this repo, run `python example_limit.py --limit 0`. The exercise deliberately accepts zero and exits successfully. Run `python example_limit.py` to see the three default results, then ask your agent to fix it.
+
+> Use Patch Receipt to fix `--limit 0` in `example_limit.py`. Reject zero with a clear usage error and keep the existing default when the flag is omitted.
 
 ### Example receipt
 
 - **Changed** `--limit 0` now exits with a usage error. Omitting the flag still uses the default.
-- **Verified** Ran the command with `--limit 0` and again without the flag. The first invocation exited with code 2 and printed the expected error. The second returned the default number of results.
+- **Verified** Ran `python example_limit.py --limit 0` and `python example_limit.py`. The first invocation exited with code 2 and printed the expected error. The second returned the default three results.
 
 When only an internal parser test is available, the receipt should say that the parser rejected zero and that the command’s exit code and message still need a check. This is what makes the receipt useful during review.
 
